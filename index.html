@@ -2,286 +2,290 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Godasse — chaussures enfants et femmes à Charleville-Mézières</title>
-<meta name="description" content="La Godasse, 30 rue Bourbon à Charleville-Mézières. Chaussures enfants et femmes, essayées en boutique avec les conseils de l'équipe, du premier pas à la pointure 35. Victoria, Shoo Pom, Vanessa Wu, Méduse et d'autres marques.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Sen:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.jpg">
-<style>
-:root{
-  --terre:#C06A4C; --terre-f:#8F4428; --terre-vl:#F8EBE4;
-  --bois:#A98869; --bois-f:#7C5F46;
-  --encre:#2A2522; --encre-2:#5A524C; --encre-3:#8C8278;
-  --creme:#FBF7F2; --creme-2:#F3ECE3; --creme-3:#E5DBCE;
-  --max:1180px;
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Godasse, chaussures enfant et femme à Charleville-Mézières</title>
+<meta name="description" content="La Godasse, 30 rue Bourbon à Charleville-Mézières : chaussures enfant et femme, essayées en boutique avec nos conseils. Du premier pas au 35.">
+<meta name="theme-color" content="#383E42">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/godasse.css">
+<script src="assets/godasse.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="La Godasse">
+<meta property="og:title" content="La Godasse, chaussures enfant et femme à Charleville-Mézières">
+<meta property="og:description" content="30 rue Bourbon, rue piétonne. Ici, on essaie, et on vous conseille : du premier pas à la pointure 35, de l’escarpin à la basket.">
+<meta property="og:url" content="https://allonzop.github.io/La-Godasse/">
+<meta property="og:image" content="https://allonzop.github.io/La-Godasse/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trois vitrines de La Godasse : une basket bébé à paillettes, une sandale compensée en daim camel et la devanture en pierre de la rue Bourbon.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ShoeStore",
+  "name": "La Godasse",
+  "description": "Chaussures enfant et femme à Charleville-Mézières, essayées en boutique avec nos conseils.",
+  "url": "https://allonzop.github.io/La-Godasse/",
+  "image": "https://allonzop.github.io/La-Godasse/devanture-pierre.jpg",
+  "telephone": "+33 3 24 56 08 47",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "30 rue Bourbon",
+    "postalCode": "08000",
+    "addressLocality": "Charleville-Mézières",
+    "addressCountry": "FR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "14:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "12:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "14:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "10:00", "closes": "19:00" }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/sanmarinacharleville",
+    "https://www.instagram.com/lagodasse_charleville/"
+  ]
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--creme);color:var(--encre);
-  font:400 17px/1.65 'Sen',system-ui,-apple-system,'Segoe UI',sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.eyebrow{font-family:'Antic Didone',Georgia,serif;font-size:13px;letter-spacing:.34em;
-  text-transform:uppercase;color:var(--terre-f);margin:0 0 14px}
-h1,h2,h3{font-family:'Antic Didone',Georgia,serif;font-weight:400;line-height:1.12;margin:0}
-h2{font-size:clamp(28px,4vw,42px);letter-spacing:.01em}
-h3{font-size:22px}
-p{margin:0 0 16px}
-
-/* barre */
-.bar{position:sticky;top:0;z-index:40;background:rgba(251,247,242,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--creme-3)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  min-height:62px;flex-wrap:wrap}
-.brand{font-family:'Antic Didone',Georgia,serif;font-size:21px;letter-spacing:.05em}
-.brand b{font-weight:400;color:var(--terre-f)}
-.navlinks{display:flex;gap:22px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.navlinks a{text-decoration:none;color:var(--encre-2);padding:4px 0;border-bottom:1px solid transparent}
-.navlinks a:hover{color:var(--terre-f);border-color:var(--terre)}
-
-/* hero */
-.hero{padding:58px 0 54px;background:linear-gradient(180deg,var(--creme) 0%,var(--creme-2) 100%)}
-.hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
-.hero h1{font-size:clamp(38px,5.1vw,58px)}
-.hero .sub{font-size:19px;color:var(--encre-2);max-width:30em;margin-top:18px}
-.facts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;
-  font-size:16px;color:var(--encre-2)}
-.facts li{display:flex;gap:11px;align-items:baseline}
-.facts span{color:var(--terre);font-size:13px}
-.cta{display:inline-flex;gap:10px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:2px;text-decoration:none;
-  font-size:15px;letter-spacing:.05em;text-transform:uppercase;transition:.15s}
-.btn-p{background:var(--terre-f);color:#fff}
-.btn-p:hover{background:var(--encre)}
-.btn-s{border:1px solid var(--bois);color:var(--bois-f)}
-.btn-s:hover{background:var(--creme-2)}
-.shot{position:relative}
-.shot img{width:100%;height:auto;border-radius:2px}
-.shot figcaption{font-size:13px;color:var(--encre-3);margin-top:10px;letter-spacing:.03em}
-
-/* bandeau */
-.strip{background:var(--encre);color:var(--creme);padding:17px 0}
-.strip .wrap{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;
-  font-family:'Antic Didone',Georgia,serif;font-size:14px;letter-spacing:.26em;text-transform:uppercase}
-
-/* sections */
-section{padding:74px 0}
-.sec-head{max-width:46em;margin-bottom:40px}
-.sec-head p{color:var(--encre-2)}
-
-/* rayons */
-.rayons{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-.rayon{background:#fff;border:1px solid var(--creme-3);border-radius:2px;overflow:hidden;
-  display:flex;flex-direction:column}
-.rayon .ph{height:300px;overflow:hidden;background:var(--creme-2)}
-.rayon .ph img{width:100%;height:100%;object-fit:cover}
-.rayon .tx{padding:24px 24px 26px}
-.rayon h3{margin-bottom:10px}
-.rayon p{font-size:15.5px;color:var(--encre-2);margin:0}
-
-/* marques */
-.marques{background:var(--terre-vl)}
-.mlist{display:flex;flex-wrap:wrap;gap:10px}
-.mlist span{background:#fff;border:1px solid var(--creme-3);border-radius:999px;
-  padding:9px 18px;font-size:15px;letter-spacing:.02em}
-.mnote{margin-top:22px;font-size:15px;color:var(--encre-2)}
-
-/* galerie */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gal figure{margin:0;overflow:hidden;border-radius:2px;background:var(--creme-2)}
-.gal img{width:100%;height:340px;object-fit:cover;transition:transform .4s}
-.gal figure:hover img{transform:scale(1.035)}
-
-/* infos */
-.infos{background:var(--creme-2)}
-.icols{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
-.hours{width:100%;border-collapse:collapse;font-size:16px}
-.hours td{padding:11px 0;border-bottom:1px solid var(--creme-3)}
-.hours td:last-child{text-align:right;color:var(--encre-2);font-variant-numeric:tabular-nums}
-.hours tr:last-child td{border-bottom:0}
-.hours .off td:last-child{color:var(--encre-3)}
-.contact{list-style:none;margin:22px 0 0;padding:0;font-size:16px;line-height:2}
-.contact a{color:var(--terre-f)}
-
-/* aconf */
-.aconf{display:inline-block;vertical-align:middle;margin-left:7px;padding:2px 8px;
-  border:1px dashed var(--terre);border-radius:999px;color:var(--terre-f);
-  font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-
-/* footer */
-footer{background:var(--encre);color:#CFC6BC;padding:46px 0 40px;font-size:14.5px}
-footer a{color:#E8DED3}
-.fgrid{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
-.fbrand{font-family:'Antic Didone',Georgia,serif;font-size:22px;color:var(--creme);letter-spacing:.05em}
-
-/* emplacements photo en attente */
-.todo{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;
-  height:340px;border:1px dashed var(--terre);border-radius:2px;background:var(--creme-2);
-  color:var(--terre-f);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.more{display:inline-block;margin-top:26px;color:var(--terre-f);font-size:15px;letter-spacing:.04em}
-.shot img{aspect-ratio:4/3;object-fit:cover}
-
-@media (max-width:980px){
-  .hero .wrap{grid-template-columns:1fr;gap:34px}
-  .rayons{grid-template-columns:1fr}
-  .gal{grid-template-columns:repeat(2,1fr)}
-  .icols{grid-template-columns:1fr;gap:38px}
-  .navlinks{display:none}
-}
-@media (max-width:520px){
-  body{font-size:16px}
-  .wrap{padding:0 16px}
-  section{padding:54px 0;scroll-margin-top:20px}
-  .gal img,.todo{height:210px}
-  .strip .wrap{gap:18px;font-size:12px}
-}
-</style>
+</script>
 </head>
 <body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 
-<div class="bar"><div class="wrap">
-  <div class="brand">la <b>godasse</b></div>
-  <nav class="navlinks">
-    <a href="#rayons">Les rayons</a>
-    <a href="#marques">Les marques</a>
-    <a href="#boutique">La boutique</a>
-    <a href="#infos">Horaires</a>
-  </nav>
-</div></div>
+<header class="barre sombre">
+  <div class="wrap barre__inner">
+    <a class="marque" href="index.html" aria-label="La Godasse, accueil">la godasse</a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="#enfant">Enfant</a>
+      <a href="#femme">Femme</a>
+      <a href="#conseil">En boutique</a>
+      <a href="#venir">Venir à la boutique</a>
+      <a href="histoire.html">Notre histoire</a>
+    </nav>
+    <a class="statut" href="#venir" data-statut="court"><span class="statut__point" aria-hidden="true"></span><span data-statut-texte>Horaires</span></a>
+  </div>
+</header>
 
-<header class="hero"><div class="wrap">
-  <div>
-    <p class="eyebrow">Chaussures enfants et femmes · <span style="white-space:nowrap">Charleville-Mézières</span></p>
-    <h1>Ici, on essaie,<br>et on vous conseille.</h1>
-    <p class="sub">Virginie et Jennie, quinze ans de métier dans la chaussure. La mode d'abord, le confort aussi, du premier pas de bébé aux talons du samedi soir.</p>
-    <ul class="facts">
-      <li><span>◆</span> 30 rue Bourbon, à cinq minutes de la place Ducale</li>
-      <li><span>◆</span> Du cuir, pour presque toute la collection</li>
-      <li><span>◆</span> 4,8&nbsp;/&nbsp;5 · 49&nbsp;avis Google</li>
-    </ul>
-    <div class="cta">
-      <a class="btn btn-p" href="#infos">Horaires et accès</a>
-      <a class="btn btn-s" href="tel:+33324560847">03 24 56 08 47</a>
+<main id="contenu">
+
+<section class="facade sombre" aria-labelledby="t-accueil">
+  <div class="wrap facade__grille">
+    <h1 class="facade__titre" id="t-accueil">
+      <span class="ligne"><span>Chaussures</span></span>
+      <span class="ligne"><span>enfant et femme</span></span>
+      <span class="ligne ligne--lieu"><span>à Charleville-Mézières</span></span>
+    </h1>
+
+    <a class="rayon-lien rayon-lien--enfant" href="#enfant">
+      <span class="cadre"><span class="cadre__vue"><img src="enfant-shoopom.jpg" alt="Basket bébé Shoo Pom à paillettes roses et dorées, tenue dans la main" width="624" height="780" fetchpriority="high"></span></span>
+      <span class="rayon-lien__legende">
+        <span><span class="rayon-lien__nom">Enfant</span><span class="rayon-lien__detail">Du premier pas au&nbsp;35</span></span>
+        <span class="rayon-lien__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span>
+      </span>
+    </a>
+
+    <a class="rayon-lien rayon-lien--femme" href="#femme">
+      <span class="cadre"><span class="cadre__vue"><img src="sandales-compensees.jpg" alt="Sandale compensée en daim camel portée au pied" width="307" height="384" fetchpriority="high"></span></span>
+      <span class="rayon-lien__legende">
+        <span><span class="rayon-lien__nom">Femme</span><span class="rayon-lien__detail">De l’escarpin à la basket</span></span>
+        <span class="rayon-lien__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span>
+      </span>
+    </a>
+
+    <div class="facade__promesse">
+      <p class="promesse">Ici, on essaie, et on vous conseille.</p>
+    </div>
+
+    <figure class="facade__vitrine">
+      <span class="cadre"><span class="cadre__vue"><img src="devanture-pierre.jpg" alt="La vitrine de La Godasse rue Bourbon : bottes et bottines sur des étagères, cadre doré dans la pierre jaune" width="634" height="1080"></span></span>
+    </figure>
+
+    <div class="facade__adresse">
+      <strong>30 rue Bourbon</strong>
+      <p>Rue piétonne, à cinq minutes à pied de la place Ducale.</p>
+      <div class="facade__actions">
+        <a class="btn btn--plein" href="#venir">Venir à la boutique</a>
+        <a class="btn btn--lien" href="tel:+33324560847">03 24 56 08 47</a>
+      </div>
     </div>
   </div>
-  <!-- PHOTO 1 : la vitrine (photo récente attendue). En attendant : l'intérieur. -->
-  <figure class="shot" style="margin:0">
-    <img src="interieur-piano.jpg" alt="L'intérieur de La Godasse, mur terracotta et piano droit" width="585" height="780">
-    <figcaption>La boutique, 30 rue Bourbon.</figcaption>
-  </figure>
-</div></header>
+</section>
 
-<div class="strip"><div class="wrap">
-  <div>Enfant</div><div>Femme</div><div>Conseil</div><div>Depuis 2021</div>
-</div></div>
-
-<section id="rayons"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Les rayons</p>
-    <h2>Du premier pas à la pointure&nbsp;35</h2>
-    <p>Le chaussage des enfants, c'est la spécialité de la maison. On mesure, on aide à choisir, et on suit le pied d'une paire à l'autre&nbsp;: un bébé en change environ tous les trois mois. <span class="aconf">à confirmer</span></p>
-  </div>
-  <div class="rayons">
-    <article class="rayon">
-      <!-- PHOTO 2 : rayon enfant -->
-      <div class="ph"><img src="enfant-shoopom.jpg" alt="Chaussure bébé Shoo Pom rose pailletée et dorée" width="624" height="780"></div>
-      <div class="tx">
-        <h3>Enfant</h3>
-        <p>Chaussons premiers pas en cuir souple, baskets à scratch, modèles à paillettes, jusqu'aux plus grands.</p>
-      </div>
-    </article>
-    <article class="rayon">
-      <!-- PHOTO 3 : rayon femme -->
-      <div class="ph"><img src="sandales-compensees.jpg" alt="Sandales compensées en daim camel" width="675" height="780"></div>
-      <div class="tx">
-        <h3>Femme</h3>
-        <p>Sandales, compensées, bottines à talon, escarpins et baskets. Les arrivages suivent la saison et partent vite.</p>
-      </div>
-    </article>
-  </div>
-</div></section>
-
-<section class="marques" id="marques"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">Les marques</p>
-    <h2>Ce qu'on trouve en rayon</h2>
-    <p>La collection se compose deux fois par an, au salon de la chaussure.</p>
-  </div>
-  <div class="mlist">
-    <span>Victoria</span><span>Shoo Pom</span><span>GBB</span>
-    <span>Vanessa Wu</span><span>Milë Mila</span><span>Cotemer</span>
-    <span>Bohm</span><span>Easy Peasy</span><span>Maroli</span><span>Carmela</span>
-    <span>Emilie Karston</span><span>Toni Pons</span><span>Arima</span><span>Méduse</span>
-    <span>Bagatt</span><span>We Do</span><span>Salamander</span>
-  </div>
-  <p class="mnote">La liste complète des marques reste à arrêter avec la boutique. <span class="aconf">à confirmer</span></p>
-</div></section>
-
-<section id="boutique"><div class="wrap">
-  <div class="sec-head">
-    <p class="eyebrow">La boutique</p>
-    <h2>Un piano, une fresque et beaucoup de boîtes</h2>
-    <p>Mur terracotta, présentoirs en bois brut, un vieux piano droit au fond du magasin. On s'assoit, on essaie, on se fait conseiller. Ça ne se commande pas en ligne.</p>
-  </div>
-  <!-- PHOTOS 4 à 9 : galerie. Remplacer chaque image, ou l'emplacement « Photo à venir ». -->
-  <div class="gal">
-    <figure><img src="chaussons-bebe.jpg" alt="Chaussons bébé en cuir souple, motifs renard, panda et tigre" width="588" height="780"></figure>
-    <figure><img src="vitrine.jpg" alt="Une vitrine de La Godasse, rue Bourbon" width="585" height="780"></figure>
-    <figure><img src="enfant-gbb.jpg" alt="Basket enfant GBB bleue et jaune en cuir" width="438" height="577"></figure>
-    <figure><img src="victoria.jpg" alt="Baskets Victoria blanches et dorées" width="438" height="586"></figure>
-    <figure><img src="sandales.jpg" alt="Sandales dorées posées sur une pochette La Godasse" width="438" height="780"></figure>
-    <figure class="todo">Photo à venir</figure>
-  </div>
-  <a class="more" href="histoire.html">L'histoire de la boutique&nbsp;→</a>
-</div></section>
-
-<section class="infos" id="infos"><div class="wrap">
-  <div class="icols">
-    <div>
-      <p class="eyebrow">Horaires</p>
-      <h2>Quand venir</h2>
-      <table class="hours">
-        <tr><td>Lundi</td><td>14h00 – 19h00</td></tr>
-        <tr><td>Mardi</td><td>10h00 – 12h00 · 14h00 – 19h00</td></tr>
-        <tr><td>Mercredi</td><td>10h00 – 12h00 · 14h00 – 19h00</td></tr>
-        <tr><td>Jeudi</td><td>10h00 – 12h00 · 14h00 – 19h00</td></tr>
-        <tr><td>Vendredi</td><td>10h00 – 19h00</td></tr>
-        <tr><td>Samedi</td><td>10h00 – 19h00</td></tr>
-        <tr class="off"><td>Dimanche</td><td>Fermé</td></tr>
-      </table>
-    </div>
-    <div>
-      <p class="eyebrow">Accès</p>
-      <h2>Nous trouver</h2>
-      <ul class="contact">
-        <li>30 rue Bourbon, 08000 Charleville-Mézières</li>
-        <li><a href="tel:+33324560847">03 24 56 08 47</a></li>
-        <li><a href="https://www.instagram.com/lagodasse_charleville/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/sanmarinacharleville" target="_blank" rel="noopener">Facebook</a></li>
-        <li>Membre des Vitrines de Charleville-Mézières</li>
+<div class="rayons">
+  <section class="rayon rayon--enfant" id="enfant" aria-labelledby="t-enfant">
+    <div class="rayon__inner">
+      <h2 class="rayon__nom" id="t-enfant">Enfant</h2>
+      <p class="rayon__accroche">Du premier pas à la pointure&nbsp;35.</p>
+      <p class="rayon__texte">Chausser les bébés et les enfants, c’est notre spécialité. On mesure, on aide à choisir, et on suit le pied d’une paire à l’autre, jusqu’aux plus grands.</p>
+      <ul class="pastilles" aria-label="Au rayon enfant">
+        <li>Chaussons premiers pas en cuir souple</li>
+        <li>Baskets à scratch</li>
+        <li>Modèles à paillettes</li>
+        <li class="pastille--forte">Jusqu’au 35</li>
       </ul>
-      <p style="margin-top:20px;color:var(--encre-2);font-size:15.5px">Rue piétonne, à cinq minutes à pied de la place Ducale. Pour se garer&nbsp;: parkings Gonzague et Bourbon. <span class="aconf">à confirmer</span></p>
+      <div class="bande" data-galerie>
+        <ul class="galerie" aria-label="Photos du rayon enfant" tabindex="0">
+          <li><figure><span class="cadre cadre--clair"><span class="cadre__vue" style="--r:624/780"><img src="enfant-shoopom.jpg" alt="Basket bébé Shoo Pom à paillettes roses et dorées" width="624" height="780" loading="lazy" decoding="async"></span></span><figcaption><b>Shoo Pom</b> basket bébé à paillettes</figcaption></figure></li>
+          <li><figure><span class="cadre cadre--clair"><span class="cadre__vue" style="--r:438/519"><img src="enfant-gbb.jpg" alt="Basket enfant GBB bleue et jaune à scratch" width="438" height="519" loading="lazy" decoding="async"></span></span><figcaption><b>GBB</b> basket à scratch</figcaption></figure></li>
+        </ul>
+        <div class="bande__fleches" hidden>
+          <button class="fleche" type="button" data-galerie-avant aria-label="Photos précédentes, rayon enfant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10.5 6.5 5 12l5.5 5.5"/></svg></button>
+          <button class="fleche" type="button" data-galerie-apres aria-label="Photos suivantes, rayon enfant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
     </div>
-  </div>
-</div></section>
+  </section>
 
-<footer><div class="wrap">
-  <div class="fgrid">
-    <div>
-      <div class="fbrand">la godasse</div>
-      <p style="margin:10px 0 0">30 rue Bourbon, 08000 Charleville-Mézières<br>03 24 56 08 47</p>
+  <section class="rayon rayon--femme" id="femme" aria-labelledby="t-femme">
+    <div class="rayon__inner">
+      <h2 class="rayon__nom" id="t-femme">Femme</h2>
+      <p class="rayon__accroche">La mode d’abord, le confort aussi.</p>
+      <p class="rayon__texte">Presque toute la collection est en cuir. Les arrivages suivent la saison, et partent vite.</p>
+      <ul class="pastilles" aria-label="Au rayon femme">
+        <li>Escarpins</li>
+        <li>Bottines</li>
+        <li>Bottes</li>
+        <li>Sandales</li>
+        <li>Compensées</li>
+        <li>Baskets</li>
+      </ul>
+      <div class="bande" data-galerie>
+        <ul class="galerie" aria-label="Photos du rayon femme" tabindex="0">
+          <li><figure><span class="cadre cadre--clair"><span class="cadre__vue" style="--r:438/534"><img src="victoria.jpg" alt="Basket Victoria blanche, lacets dorés" width="438" height="534" loading="lazy" decoding="async"></span></span><figcaption><b>Victoria</b> basket blanche, lacets dorés</figcaption></figure></li>
+          <li><figure><span class="cadre cadre--clair"><span class="cadre__vue" style="--r:438/330"><img src="baskets-wedo.jpg" alt="Baskets We Do bleu nuit, orange et vert" width="438" height="330" loading="lazy" decoding="async"></span></span><figcaption><b>We Do</b> baskets bleu nuit</figcaption></figure></li>
+          <li><figure><span class="cadre cadre--clair"><span class="cadre__vue" style="--r:438/468"><img src="sandales.jpg" alt="Sandales plates tressées dorées sur une banquette en velours rose" width="438" height="468" loading="lazy" decoding="async"></span></span><figcaption><b>Sandales</b> tressées dorées</figcaption></figure></li>
+          <li><a class="carte-insta" href="https://www.instagram.com/lagodasse_charleville/" target="_blank" rel="noopener"><span class="carte-insta__titre">Tous les arrivages sont sur Instagram</span><span class="carte-insta__compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r=".9" fill="currentColor" stroke="none"/></svg>@lagodasse_charleville</span></a></li>
+        </ul>
+        <div class="bande__fleches" hidden>
+          <button class="fleche" type="button" data-galerie-avant aria-label="Photos précédentes, rayon femme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10.5 6.5 5 12l5.5 5.5"/></svg></button>
+          <button class="fleche" type="button" data-galerie-apres aria-label="Photos suivantes, rayon femme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div>
-      <p style="margin:0">Du lundi au samedi<br>Fermé le dimanche</p>
+  </section>
+</div>
+
+<section class="boutique" id="conseil" aria-labelledby="t-conseil">
+  <div class="wrap boutique__grille">
+    <div class="boutique__tete">
+      <h2 class="titre-partie" id="t-conseil">En boutique, on prend le temps</h2>
+      <p class="chapeau">Rien à voir avec un achat en ligne&nbsp;: ici, on essaie, et on vous conseille.</p>
     </div>
-    <div>
-      <p style="margin:0"><a href="histoire.html">Notre histoire</a><br><a href="mentions-legales.html">Mentions légales</a></p>
+    <figure class="boutique__photo">
+      <span class="cadre cadre--clair"><span class="cadre__vue" data-revele><img src="interieur-piano.jpg" alt="L’intérieur de la boutique : mur terracotta, présentoirs en palettes de bois, piano droit au fond" width="585" height="780" loading="lazy" decoding="async"></span></span>
+      <figcaption>Un mur terracotta, des présentoirs en bois et un vieux piano droit au fond du magasin&nbsp;: on s’assoit, on essaie.</figcaption>
+    </figure>
+    <div class="boutique__corps">
+      <ol class="etapes">
+        <li><strong>On mesure</strong><span>Pour partir de la bonne pointure, surtout chez les tout-petits.</span></li>
+        <li><strong>On essaie</strong><span>Sur place, et on vous aide à choisir le modèle qui vous va.</span></li>
+        <li><strong>On suit le pied</strong><span>D’une paire à l’autre, jusqu’au 35. Un bébé change de paire environ tous les trois mois.</span></li>
+      </ol>
+      <div class="equipe">
+        <p class="signature">V&amp;J</p>
+        <p>Une équipe de deux en boutique, et quinze ans de métier dans la chaussure.</p>
+      </div>
+      <p class="avis"><span class="avis__note">4,8&nbsp;/&nbsp;5</span> sur Google, d’après 49&nbsp;avis. <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Godasse+30+rue+Bourbon+08000+Charleville-M%C3%A9zi%C3%A8res" target="_blank" rel="noopener">Lire les avis</a></p>
     </div>
   </div>
-</div></footer>
+</section>
+
+<section class="marques" aria-labelledby="t-marques">
+  <div class="wrap marques__tete">
+    <h2 class="marques__titre" id="t-marques">Les marques en rayon</h2>
+    <p class="marques__note">La collection se compose deux fois par an, au salon de la chaussure.</p>
+  </div>
+  <div class="defile">
+    <div class="defile__piste">
+      <ul class="defile__liste">
+        <li>Victoria</li><li>Shoo Pom</li><li>GBB</li><li>Vanessa Wu</li><li>Milë Mila</li><li>Cotemer</li>
+        <li>Bohm</li><li>Easy Peasy</li><li>Maroli</li><li>Carmela</li><li>Emilie Karston</li><li>Toni Pons</li>
+        <li>Arima</li><li>Méduse</li><li>Bagatt</li><li>We Do</li><li>Salamander</li>
+      </ul>
+      <ul class="defile__liste" aria-hidden="true">
+        <li>Victoria</li><li>Shoo Pom</li><li>GBB</li><li>Vanessa Wu</li><li>Milë Mila</li><li>Cotemer</li>
+        <li>Bohm</li><li>Easy Peasy</li><li>Maroli</li><li>Carmela</li><li>Emilie Karston</li><li>Toni Pons</li>
+        <li>Arima</li><li>Méduse</li><li>Bagatt</li><li>We Do</li><li>Salamander</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="venir" id="venir" aria-labelledby="t-venir">
+  <div class="wrap">
+    <div class="venir__tete">
+      <h2 class="titre-partie" id="t-venir">Passez nous voir, <span class="titre-ligne">30&nbsp;rue&nbsp;Bourbon</span></h2>
+      <p class="chapeau">Rue piétonne, à cinq minutes à pied de la place Ducale.</p>
+    </div>
+    <div class="venir__grille">
+      <div class="venir__horaires" id="horaires">
+        <h3 class="sous-titre">Quand venir</h3>
+        <p class="statut-grand" data-statut="long" hidden><span class="statut__point" aria-hidden="true"></span><span data-statut-texte></span></p>
+        <table class="table-horaires">
+          <caption class="masque">Horaires d’ouverture de la boutique</caption>
+          <tbody>
+            <tr data-jour="1"><th scope="row">Lundi</th><td>14h00 à 19h00</td></tr>
+            <tr data-jour="2"><th scope="row">Mardi</th><td>10h00 à 12h00<br>14h00 à 19h00</td></tr>
+            <tr data-jour="3"><th scope="row">Mercredi</th><td>10h00 à 12h00<br>14h00 à 19h00</td></tr>
+            <tr data-jour="4"><th scope="row">Jeudi</th><td>10h00 à 12h00<br>14h00 à 19h00</td></tr>
+            <tr data-jour="5"><th scope="row">Vendredi</th><td>10h00 à 19h00</td></tr>
+            <tr data-jour="6"><th scope="row">Samedi</th><td>10h00 à 19h00</td></tr>
+            <tr data-jour="0" class="ferme"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="venir__acces">
+        <h3 class="sous-titre">Nous trouver</h3>
+        <p class="acces__adresse">30 rue Bourbon<br>08000 Charleville-Mézières</p>
+        <div class="acces__actions">
+          <a class="btn btn--plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Godasse+30+rue+Bourbon+08000+Charleville-M%C3%A9zi%C3%A8res" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.9" r="2.3"/></svg>Itinéraire</a>
+          <a class="btn btn--lien" href="tel:+33324560847"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h2.6l1.4 4.1-2 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2 4.1 1.4V17a2.5 2.5 0 0 1-2.5 2.5A15 15 0 0 1 4.5 6 2.5 2.5 0 0 1 7 3.5z"/></svg>Appeler le 03 24 56 08 47</a>
+        </div>
+        <p>Pour se garer&nbsp;: parking Gonzague, rue Madame de Sévigné, et parking Bourbon, dans notre rue.</p>
+        <ul class="acces__liste">
+          <li>Suivez-nous sur <a href="https://www.instagram.com/lagodasse_charleville/" target="_blank" rel="noopener">Instagram</a> et <a href="https://www.facebook.com/sanmarinacharleville" target="_blank" rel="noopener">Facebook</a></li>
+          <li>Membre des Vitrines de Charleville-Mézières</li>
+        </ul>
+        <p class="acces__histoire">Avant La Godasse, il y avait San Marina. <a href="histoire.html">Lire notre histoire</a></p>
+      </div>
+      <figure class="venir__photo">
+        <span class="cadre cadre--clair"><span class="cadre__vue" data-revele><img src="vitrine.jpg" alt="La vitrine de La Godasse rue Bourbon, encadrée de pierre jaune" width="585" height="780" loading="lazy" decoding="async"></span></span>
+        <figcaption>La vitrine, au 30 rue Bourbon.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied sombre">
+  <div class="wrap pied__grille">
+    <div>
+      <p class="pied__marque">la godasse</p>
+      <p>30 rue Bourbon, 08000 Charleville-Mézières<br><a href="tel:+33324560847">03 24 56 08 47</a></p>
+    </div>
+    <div>
+      <p>Du lundi au samedi<br>Fermé le dimanche</p>
+    </div>
+    <div class="pied__liens">
+      <a href="histoire.html">Notre histoire</a>
+      <a href="https://www.instagram.com/lagodasse_charleville/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/sanmarinacharleville" target="_blank" rel="noopener">Facebook</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="actions-bas" aria-label="Actions rapides">
+  <a href="tel:+33324560847"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h2.6l1.4 4.1-2 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2 4.1 1.4V17a2.5 2.5 0 0 1-2.5 2.5A15 15 0 0 1 4.5 6 2.5 2.5 0 0 1 7 3.5z"/></svg>Appeler</a>
+  <a class="actions-bas__fort" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Godasse+30+rue+Bourbon+08000+Charleville-M%C3%A9zi%C3%A8res" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.9" r="2.3"/></svg>Itinéraire</a>
+  <a href="#horaires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horaires</a>
+</nav>
 
 </body>
 </html>
