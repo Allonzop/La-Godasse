@@ -21,14 +21,35 @@
   function maintenantAParis() {
     try {
       var morceaux = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit'
       }).formatToParts(new Date());
       var v = {};
       morceaux.forEach(function (m) { v[m.type] = m.value; });
-      return { jour: NUMERO_JOUR[v.weekday], minutes: (parseInt(v.hour, 10) % 24) * 60 + parseInt(v.minute, 10) };
+      return {
+        jour: NUMERO_JOUR[v.weekday],
+        minutes: (parseInt(v.hour, 10) % 24) * 60 + parseInt(v.minute, 10),
+        date: Date.UTC(parseInt(v.year, 10), parseInt(v.month, 10) - 1, parseInt(v.day, 10))
+      };
     } catch (e) {
       return null;
     }
+  }
+
+  /* Jours fériés en France : dates fixes et fêtes calculées depuis Pâques. */
+  var JOUR_MS = 86400000;
+  function paques(an) {
+    var a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      mois = Math.floor((h + l - 7 * m + 114) / 31), jour = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(an, mois - 1, jour);
+  }
+  function estFerie(dateUTC) {
+    var d = new Date(dateUTC), md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+    if ([101, 501, 508, 714, 815, 1101, 1111, 1225].indexOf(md) !== -1) { return true; }
+    var p = paques(d.getUTCFullYear());
+    return [p + JOUR_MS, p + 39 * JOUR_MS, p + 50 * JOUR_MS].indexOf(dateUTC) !== -1;
   }
 
   function heure(minutes) {
@@ -39,6 +60,9 @@
   function calculerStatut() {
     var t = maintenantAParis();
     if (!t || t.jour === undefined) { return null; }
+    if (estFerie(t.date)) {
+      return { ouvert: false, jour: t.jour, court: 'Jour férié', long: 'Jour férié\u00a0: appelez-nous avant de venir.' };
+    }
     var plages = HORAIRES[t.jour];
     for (var i = 0; i < plages.length; i++) {
       if (t.minutes >= plages[i][0] && t.minutes < plages[i][1]) {
@@ -51,14 +75,15 @@
         };
       }
     }
-    for (var k = 0; k < 8; k++) {
-      var j = (t.jour + k) % 7, liste = HORAIRES[j];
+    for (var k = 0; k < 14; k++) {
+      var j = (t.jour + k) % 7, liste = estFerie(t.date + k * JOUR_MS) ? [] : HORAIRES[j];
       for (var n = 0; n < liste.length; n++) {
         if (k === 0 && liste[n][0] <= t.minutes) { continue; }
         var quand;
         if (k === 0) { quand = (n > 0 ? 'rouvre à ' : 'ouvre à ') + heure(liste[n][0]); }
         else if (k === 1) { quand = 'ouvre demain à ' + heure(liste[n][0]); }
-        else { quand = 'ouvre ' + JOURS[j] + ' à ' + heure(liste[n][0]); }
+        else if (k < 7) { quand = 'ouvre ' + JOURS[j] + ' à ' + heure(liste[n][0]); }
+        else { quand = 'ouvre le ' + JOURS[j] + ' ' + new Date(t.date + k * JOUR_MS).getUTCDate() + ' à ' + heure(liste[n][0]); }
         return { ouvert: false, jour: t.jour, court: 'Fermé, ' + quand, long: 'Fermé pour le moment, ' + quand + '.' };
       }
     }
