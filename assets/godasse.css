@@ -279,9 +279,6 @@ ul,ol{margin:0;padding:0}
 .sous-titre{font-size:var(--t-xl);margin-bottom:var(--e-4)}
 .acces__histoire{margin-top:var(--e-5);padding-top:var(--e-4);border-top:1px solid rgba(41,33,28,.16)}
 .acces__histoire a{color:var(--framboise);font-weight:500}
-.statut-grand{display:flex;align-items:center;gap:var(--e-3);font-family:var(--f-titre);font-size:var(--t-xl);line-height:1.2;margin:0 0 var(--e-5)}
-.statut-grand .statut__point{width:12px;height:12px;background:var(--taupe)}
-.statut-grand.est-ouvert .statut__point{background:var(--framboise)}
 .table-horaires{width:100%;border-collapse:collapse;font-size:var(--t-m)}
 .table-horaires th,.table-horaires td{padding:var(--e-3) 0;border-bottom:1px solid rgba(41,33,28,.16);vertical-align:top;text-align:left;font-weight:400}
 .table-horaires td{text-align:right;font-variant-numeric:tabular-nums;color:var(--encre)}
@@ -411,7 +408,7 @@ ul,ol{margin:0;padding:0}
 /* Déliés plus solides. Avant : la taille optique du Bodoni suivait la taille du texte (déliés d'environ 0,2 px).
    Ici, elle est plafonnée : 11 (coupe texte) jusqu'à 34 px, 18 pour les grands titres. Mêmes polices, mêmes tailles. */
 h1,h2,h3,.marque,.pied__marque,.rayon-lien__nom,.rayon__accroche,.etapes strong,.etapes li::before,.signature,.avis__note,
-.statut-grand,.acces__adresse,.galerie figcaption b,.carte-insta__titre,.defile__liste li,.frise__date,.frise__fort .frise__fait,
+.acces__adresse,.galerie figcaption b,.carte-insta__titre,.defile__liste li,.frise__date,.frise__fort .frise__fait,
 .citation p,.teinte b,.specimen__grand,.specimen__italique,.regles strong,.regles li::before{font-optical-sizing:none}
 .facade__titre,.rayon__nom,.titre-partie,.entete-page h1{font-optical-sizing:none;font-variation-settings:'opsz' 18}
 .etapes strong,.sous-titre,.texte h2,.recit__texte h2{font-variation-settings:'opsz' 11}
