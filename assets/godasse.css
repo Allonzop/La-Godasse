@@ -14,18 +14,18 @@
 
 :root{
   /* Couleurs : la pierre de la façade, l'encre chaude du cuir, le velours rose, la dorure des vitrines */
-  --pierre-c:#F9F3E6;     /* pierre claire : fond du premier écran */
-  --pierre:#F3E7CD;       /* pierre jaune de Charleville : fonds clairs (rayon enfant, horaires) */
+  --pierre-c:#F9F3E6;     /* pierre claire : fonds clairs (premier écran, rayon enfant, horaires) */
+  --pierre:#F3E7CD;       /* pierre jaune de Charleville : plus utilisée en fond (trop jaune à côté du rose) */
   --pierre-f:#D5C1A0;     /* pierre soutenue : filets sur fond clair */
-  --encre:#29211C;        /* encre chaude, un brun presque noir : texte */
-  --encre-b:#433B37;      /* encre de la barre du haut et des en-têtes (clarté de l'ancienne ardoise) */
-  --encre-f:#211A16;      /* encre profonde : pied de page, barre d'actions */
+  --encre:#29211C;        /* encre chaude, un brun presque noir : texte, barre, bandeau des marques, pied de page */
+  --encre-b:#433B37;      /* encre de la barre : ne sert plus qu'à l'appui sur la barre d'actions */
+  --encre-f:#211A16;      /* encre profonde : plus utilisée en fond */
   --encre-c:#6B615B;      /* encre claire : filets sur fond sombre */
   --blanc:#FFFFFF;
-  --framboise:#C42D62;    /* accent vif (boutons, liens, flèches) */
+  --framboise:#C42D62;    /* accent vif, réservé à ce qui se clique (boutons, liens, flèches) */
   --framboise-f:#A92355;  /* accent vif au survol */
   --framboise-c:#FF9EBF;  /* accent vif sur fond sombre */
-  --rose:#FADDE6;         /* rose velours : rayon femme, boutons des rayons */
+  --rose:#FADDE6;         /* rose velours : rayon femme, boutons des rayons, encadré V&J */
   --rose-f:#F6CFDC;       /* rose soutenu : survol des boutons des rayons */
   --taupe:#665750;        /* texte secondaire sur fond clair */
   --taupe-c:#D8CFC6;      /* texte secondaire sur fond sombre */
@@ -75,7 +75,7 @@
 
 /* Base */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--encre-c) var(--pierre);accent-color:var(--framboise);caret-color:var(--framboise)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--encre-c) var(--pierre-c);accent-color:var(--framboise);caret-color:var(--framboise)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--blanc);color:var(--encre);font-family:var(--f-texte);
   font-size:var(--t-m);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -123,12 +123,12 @@ ul,ol{margin:0;padding:0}
 .pastilles .pastille--forte{background:var(--encre);color:var(--blanc);border-color:var(--encre)}
 
 /* Photos : bords nets à peine arrondis, ombre douce, aucun cadre, aucun zoom */
-.cadre{display:block;position:relative;margin:0;border-radius:var(--r-photo);box-shadow:var(--ombre-photo);background:var(--pierre)}
+.cadre{display:block;position:relative;margin:0;border-radius:var(--r-photo);box-shadow:var(--ombre-photo);background:var(--pierre-c)}
 .cadre__vue{display:block;position:relative;overflow:hidden;border-radius:var(--r-photo)}
 .cadre__vue img{width:100%;height:100%;object-fit:cover}
 
 /* Barre du haut */
-.barre{position:sticky;top:0;z-index:var(--z-barre);background:var(--encre-b);color:var(--blanc);
+.barre{position:sticky;top:0;z-index:var(--z-barre);background:var(--encre);color:var(--blanc);
   transition:box-shadow var(--d-2) var(--courbe)}
 .barre__inner{display:flex;align-items:center;gap:var(--e-5);min-height:var(--h-barre);
   transition:min-height var(--d-2) var(--courbe)}
@@ -146,7 +146,7 @@ ul,ol{margin:0;padding:0}
 .statut{display:inline-flex;align-items:center;gap:var(--e-2);min-height:36px;padding:var(--e-1) var(--e-3) var(--e-1) var(--e-3);
   border:1px solid var(--encre-c);border-radius:var(--r-pastille);color:var(--blanc);text-decoration:none;
   font-size:.875rem;line-height:1.2;white-space:nowrap;transition:border-color var(--d-1),background-color var(--d-1)}
-.statut:hover{border-color:transparent;background:linear-gradient(var(--encre-b),var(--encre-b)) padding-box,var(--dorure) border-box}
+.statut:hover{border-color:transparent;background:linear-gradient(var(--encre),var(--encre)) padding-box,var(--dorure) border-box}
 .statut__point{width:8px;height:8px;border-radius:50%;background:var(--taupe-c);flex:none}
 .est-ouvert .statut__point,.statut__point.est-ouvert{background:var(--framboise-c)}
 
@@ -192,7 +192,7 @@ ul,ol{margin:0;padding:0}
 .facade__pratique a:hover{color:var(--framboise)}
 
 /* Bandeau des marques */
-.marques{background:var(--framboise);color:var(--blanc);padding:var(--e-6) 0 var(--e-5);overflow:hidden}
+.marques{background:var(--encre);color:var(--blanc);padding:var(--e-6) 0 var(--e-5);overflow:hidden}
 .marques__tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--e-1) var(--e-5);margin-bottom:var(--e-3)}
 .marques__titre{font-family:var(--f-texte);font-size:var(--t-s);font-weight:500;letter-spacing:.02em;line-height:1.3}
 .marques__note{font-size:var(--t-s);margin:0;opacity:.92}
@@ -207,7 +207,7 @@ ul,ol{margin:0;padding:0}
 /* Rayons */
 .rayons{display:grid;grid-template-columns:minmax(0,1fr)}
 .rayon{padding:var(--e-8) 0 calc(var(--e-8) + var(--e-3))}
-.rayon--enfant{background:var(--pierre)}
+.rayon--enfant{background:var(--pierre-c)}
 .rayon--femme{background:var(--rose)}
 .rayon__inner{width:min(100% - 2*var(--gouttiere),560px);margin-inline:auto;min-width:0}
 .rayon__nom{font-size:var(--t-rayon);font-weight:500;line-height:.9;letter-spacing:-.025em;margin-bottom:var(--e-4)}
@@ -234,7 +234,7 @@ ul,ol{margin:0;padding:0}
 .etapes li::before{content:counter(etape);grid-row:span 2;font-family:var(--f-titre);font-style:italic;font-size:2.75rem;line-height:.9;color:var(--framboise)}
 .etapes strong{display:block;font-family:var(--f-titre);font-weight:500;font-size:var(--t-xl);line-height:1.15;margin-bottom:var(--e-1)}
 .etapes span{color:var(--taupe)}
-.equipe{display:flex;align-items:center;gap:var(--e-4);margin-top:var(--e-6);padding:var(--e-5);background:var(--pierre)}
+.equipe{display:flex;align-items:center;gap:var(--e-4);margin-top:var(--e-6);padding:var(--e-5);background:var(--rose)}
 .equipe p{margin:0}
 .signature{font-family:var(--f-titre);font-style:italic;font-size:2.5rem;line-height:1;color:var(--framboise);flex:none}
 .avis{display:flex;align-items:baseline;gap:var(--e-2);flex-wrap:wrap;margin-top:var(--e-5);color:var(--taupe);font-size:var(--t-s)}
@@ -267,7 +267,7 @@ ul,ol{margin:0;padding:0}
 .fleche[disabled]{opacity:.35;cursor:default}
 
 /* Passez nous voir : horaires et accès */
-.venir{padding:var(--e-8) 0 calc(var(--e-8) + var(--e-3));background:var(--pierre)}
+.venir{padding:var(--e-8) 0 calc(var(--e-8) + var(--e-3));background:var(--pierre-c)}
 .venir__tete{margin-bottom:var(--e-6)}
 .venir__tete .chapeau{margin:0}
 .venir__grille{display:grid;gap:var(--e-7);grid-template-areas:"horaires" "acces" "photo"}
@@ -297,7 +297,7 @@ ul,ol{margin:0;padding:0}
 .acces__note{color:var(--taupe);margin-top:var(--e-5)}
 
 /* Pied de page */
-.pied{background:var(--encre-f);color:var(--taupe-c);padding:var(--e-7) 0 calc(var(--e-7) + var(--h-actions) + env(safe-area-inset-bottom));font-size:var(--t-s)}
+.pied{background:var(--encre);color:var(--taupe-c);padding:var(--e-7) 0 calc(var(--e-7) + var(--h-actions) + env(safe-area-inset-bottom));font-size:var(--t-s)}
 .pied__grille{display:grid;gap:var(--e-5)}
 .pied__marque{font-family:var(--f-titre);font-style:italic;font-size:2rem;line-height:1;color:var(--blanc);margin-bottom:var(--e-3)}
 .pied p{margin:0}
@@ -306,7 +306,7 @@ ul,ol{margin:0;padding:0}
 
 /* Barre d'actions collante (téléphone) */
 .actions-bas{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actions);display:grid;grid-template-columns:repeat(3,1fr);
-  background:var(--encre-f);border-top:1px solid var(--encre-c);padding-bottom:env(safe-area-inset-bottom);
+  background:var(--encre);border-top:1px solid var(--encre-c);padding-bottom:env(safe-area-inset-bottom);
   box-shadow:0 -10px 30px -20px rgba(33,26,22,.8)}
 .actions-bas a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--h-actions);
   color:var(--blanc);text-decoration:none;font-size:var(--t-xs);font-weight:500;letter-spacing:.02em;
@@ -319,7 +319,7 @@ ul,ol{margin:0;padding:0}
 .actions-bas .actions-bas__fort:active{background:var(--framboise-f)}
 
 /* Pages intérieures (histoire, mentions, charte) */
-.entete-page{background:var(--encre-b);color:var(--blanc);padding:var(--e-7) 0 var(--e-7)}
+.entete-page{background:var(--encre);color:var(--blanc);padding:var(--e-7) 0 var(--e-7)}
 .entete-page h1{font-size:var(--t-3xl);line-height:1}
 .entete-page .chapeau{color:var(--taupe-c);margin:var(--e-4) 0 0}
 .page{padding:var(--e-7) 0 var(--e-8)}
@@ -370,7 +370,7 @@ ul,ol{margin:0;padding:0}
 .teinte span:not(.teinte__pastille){color:var(--encre)}
 .teinte small{color:var(--taupe);font-size:var(--t-xs)}
 .specimens{display:grid;gap:var(--e-6)}
-.specimen{padding:var(--e-5);background:var(--pierre)}
+.specimen{padding:var(--e-5);background:var(--pierre-c)}
 .specimen--texte{background:var(--rose)}
 .specimen__nom,.composant__nom{font-size:var(--t-s);font-weight:600;margin-bottom:var(--e-3)}
 .specimen__grand{font:500 var(--t-2xl)/1.05 var(--f-titre);margin:0}
@@ -385,9 +385,9 @@ ul,ol{margin:0;padding:0}
 .echelle__ex{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .composants{display:grid;gap:var(--e-4);align-items:start}
 .composant{padding:var(--e-5);border:1px solid rgba(41,33,28,.14);display:flex;flex-direction:column;gap:var(--e-4)}
-.composant--sombre{background:var(--encre-b);color:var(--blanc);border-color:var(--encre-b)}
+.composant--sombre{background:var(--encre);color:var(--blanc);border-color:var(--encre)}
 .composant--sombre .composant__note{color:var(--taupe-c)}
-.composant--pierre{background:var(--pierre);border-color:var(--pierre)}
+.composant--pierre{background:var(--pierre-c);border-color:var(--pierre-c)}
 .composant__demo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3)}
 .composant__cadre{margin:0;max-width:180px}
 .teinte--dorure .teinte__pastille{background:var(--dorure);color:var(--encre)}
