@@ -408,6 +408,14 @@ ul,ol{margin:0;padding:0}
   .mesures{grid-template-columns:1fr 1.4fr}
 }
 
+/* Déliés plus solides. Avant : la taille optique du Bodoni suivait la taille du texte (déliés d'environ 0,2 px).
+   Ici, elle est plafonnée : 11 (coupe texte) jusqu'à 34 px, 18 pour les grands titres. Mêmes polices, mêmes tailles. */
+h1,h2,h3,.marque,.pied__marque,.rayon-lien__nom,.rayon__accroche,.etapes strong,.etapes li::before,.signature,.avis__note,
+.statut-grand,.acces__adresse,.galerie figcaption b,.carte-insta__titre,.defile__liste li,.frise__date,.frise__fort .frise__fait,
+.citation p,.teinte b,.specimen__grand,.specimen__italique,.regles strong,.regles li::before{font-optical-sizing:none}
+.facade__titre,.rayon__nom,.titre-partie,.entete-page h1{font-optical-sizing:none;font-variation-settings:'opsz' 18}
+.etapes strong,.sous-titre,.texte h2,.recit__texte h2{font-variation-settings:'opsz' 11}
+
 /* Mouvement : un seul moment écrit (les deux souliers qui se dessinent au trait), le reste répond aux gestes.
    Tout est visible par défaut ; le script ne masque que ce qui est encore sous l'écran. */
 @media (prefers-reduced-motion:no-preference){
