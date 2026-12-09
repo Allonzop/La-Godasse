@@ -224,6 +224,7 @@ ul,ol{margin:0;padding:0}
 .boutique__photo{grid-area:photo;margin:0;max-width:420px}
 .boutique__photo .cadre__vue{aspect-ratio:585/780}
 .boutique__photo figcaption{font-size:var(--t-xs);color:var(--taupe);margin-top:var(--e-2)}
+.equipe__lien{color:var(--framboise-f);font-weight:500;white-space:nowrap}
 .titre-partie{font-size:var(--t-2xl);margin-bottom:var(--e-4)}
 .titre-ligne{display:block}
 .titre-ligne--dore{font-style:italic;font-weight:400;color:var(--rose);font-size:.5em;margin-top:.25em;letter-spacing:0}
@@ -277,8 +278,6 @@ ul,ol{margin:0;padding:0}
 .venir__photo .cadre__vue{aspect-ratio:634/1080}
 .venir__photo figcaption{font-size:var(--t-xs);color:var(--taupe);margin-top:var(--e-2)}
 .sous-titre{font-size:var(--t-xl);margin-bottom:var(--e-4)}
-.acces__histoire{margin-top:var(--e-5);padding-top:var(--e-4);border-top:1px solid rgba(41,33,28,.16)}
-.acces__histoire a{color:var(--framboise);font-weight:500}
 .table-horaires{width:100%;border-collapse:collapse;font-size:var(--t-m)}
 .table-horaires th,.table-horaires td{padding:var(--e-3) 0;border-bottom:1px solid rgba(41,33,28,.16);vertical-align:top;text-align:left;font-weight:400}
 .table-horaires td{text-align:right;font-variant-numeric:tabular-nums;color:var(--encre)}
