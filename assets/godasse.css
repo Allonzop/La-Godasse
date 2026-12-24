@@ -47,13 +47,17 @@
   --t-2xl:clamp(2rem,1.3rem + 3vw,3.5rem);          /* 32 à 56 px, titres de partie */
   --t-3xl:clamp(2.75rem,1.2rem + 6.4vw,5.5rem);     /* 44 à 88 px, titre principal */
   --t-rayon:clamp(3.75rem,2rem + 6vw,6rem);         /* 60 à 96 px, noms des rayons */
+  --t-nom:clamp(1.75rem,15.4vw - 1.2rem,2.75rem);   /* 28 à 44 px (41 px sur un téléphone courant), le nom dans la barre */
+  --t-enseigne:min(20vw,6rem);                      /* 64 à 100 px, le nom en grand en haut de l'accueil */
 
   /* Espacements (base 4 px) */
   --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:24px;
   --e-6:32px; --e-7:48px; --e-8:64px; --e-9:96px;
   --gouttiere:clamp(16px,4vw,32px);
   --max:1200px;
-  --h-barre:64px; --h-barre-compacte:52px; --h-actions:64px;
+  --h-barre:72px; --h-barre-compacte:58px; --h-actions:64px;
+  --h-enseigne:calc(var(--t-enseigne)*.98 + var(--h-barre-compacte));   /* barre de l'accueil, page tout en haut */
+  --bas-enseigne:40px; --leve-menu:0px;              /* place du nom et du menu dans cette grande barre */
 
   /* Rayons de coins : photos presque droites, boutons à peine arrondis, pastilles rondes */
   --r-photo:2px; --r-bouton:3px; --r-porte:4px; --r-pastille:999px;
@@ -65,7 +69,7 @@
   --ombre-porte-survol:0 2px 4px rgba(41,33,28,.08),0 26px 44px -26px rgba(41,33,28,.55);
 
   /* Mouvement */
-  --d-1:150ms; --d-2:300ms; --d-3:600ms; --d-4:800ms; --d-defile:48s;
+  --d-1:150ms; --d-2:300ms; --d-3:600ms; --d-4:800ms; --d-defile:56s;
   --courbe:cubic-bezier(.16,1,.3,1);           /* arrivée qui décélère */
   --courbe-rideau:cubic-bezier(.7,0,.2,1);     /* rideau de vitrine qui se lève */
 
@@ -129,26 +133,41 @@ ul,ol{margin:0;padding:0}
 
 /* Barre du haut */
 .barre{position:sticky;top:0;z-index:var(--z-barre);background:var(--encre-b);color:var(--blanc);
-  transition:box-shadow var(--d-2) var(--courbe)}
-.barre__inner{display:flex;align-items:center;gap:var(--e-5);min-height:var(--h-barre);
+  transition:box-shadow var(--d-2) var(--courbe),margin-bottom var(--d-2) var(--courbe)}
+.barre__inner{display:flex;align-items:center;gap:var(--e-3);min-height:var(--h-barre);
   transition:min-height var(--d-2) var(--courbe)}
-.barre.est-compacte{box-shadow:var(--ombre-barre)}
+/* Compacte : la marge rend à la page la hauteur que la barre perd, le contenu ne saute pas. */
+.barre.est-compacte{box-shadow:var(--ombre-barre);margin-bottom:calc(var(--h-barre) - var(--h-barre-compacte))}
 .barre.est-compacte .barre__inner{min-height:var(--h-barre-compacte)}
-.marque{font-family:var(--f-titre);font-style:italic;font-weight:500;font-size:1.75rem;line-height:1;
-  color:var(--blanc);text-decoration:none;letter-spacing:-.01em;margin-right:auto;padding:var(--e-2) 0;
-  transition:font-size var(--d-2) var(--courbe)}
-.barre.est-compacte .marque{font-size:1.5rem}
+.marque{font-family:var(--f-titre);font-style:italic;font-weight:500;font-size:var(--t-nom);line-height:1;white-space:nowrap;
+  color:var(--blanc);text-decoration:none;letter-spacing:-.01em;margin-right:auto;padding:0 0 .12em}
 .nav{display:none}
 .nav a{color:var(--taupe-c);text-decoration:none;font-size:var(--t-s);padding:var(--e-2) 0;
   background:var(--dorure) left calc(100% - 2px)/0 1.5px no-repeat;
   transition:background-size var(--d-2) var(--courbe),color var(--d-1)}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--blanc);background-size:100% 1.5px}
-.statut{display:inline-flex;align-items:center;gap:var(--e-2);min-height:36px;padding:var(--e-1) var(--e-3) var(--e-1) var(--e-3);
+.statut{display:inline-flex;align-items:center;gap:var(--e-2);min-height:40px;padding:var(--e-1) var(--e-3) var(--e-1) 10px;
   border:1px solid var(--encre-c);border-radius:var(--r-pastille);color:var(--blanc);text-decoration:none;
-  font-size:.875rem;line-height:1.2;white-space:nowrap;transition:border-color var(--d-1),background-color var(--d-1)}
+  font-size:var(--t-xs);line-height:1.2;transition:border-color var(--d-1),background-color var(--d-1)}
 .statut:hover{border-color:transparent;background:linear-gradient(var(--encre-b),var(--encre-b)) padding-box,var(--dorure) border-box}
 .statut__point{width:8px;height:8px;border-radius:50%;background:var(--taupe-c);flex:none}
+.statut__suite{display:block}
+@media (max-width:379px){.statut{gap:6px;padding-inline:8px 10px;font-size:.75rem}}
 .est-ouvert .statut__point,.statut__point.est-ouvert{background:var(--framboise-c)}
+
+/* L'enseigne : tout en haut de l'accueil, le nom s'affiche en grand, comme au-dessus de la vitrine.
+   La barre garde sa hauteur et remonte avec la page ; seule sa dernière rangée reste collée, avec le nom à sa taille de barre. */
+.barre--enseigne,.barre--enseigne.est-compacte{top:calc(var(--h-barre-compacte) - var(--h-enseigne));margin-bottom:0}
+.barre--enseigne .barre__inner,.barre--enseigne.est-compacte .barre__inner{position:relative;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:minmax(0,1fr) var(--h-barre-compacte);height:var(--h-enseigne);min-height:0}
+.barre--enseigne .nav{grid-area:2 / 2}
+.barre--enseigne .statut{grid-area:2 / 3}
+.barre--enseigne :is(.nav,.statut){transition:transform var(--d-2) var(--courbe),border-color var(--d-1),background-color var(--d-1)}
+.barre--enseigne:not(.est-compacte) :is(.nav,.statut){transform:translateY(calc(-1*var(--leve-menu)))}
+.barre--enseigne .marque{position:absolute;left:0;bottom:var(--bas-enseigne);font-size:var(--t-enseigne);
+  transition:font-size var(--d-2) var(--courbe),bottom var(--d-2) var(--courbe)}
+.barre--enseigne.est-compacte .marque{font-size:var(--t-nom);bottom:calc((var(--h-barre-compacte) - 1.12em)/2)}
+@media (scripting:none){.barre--enseigne{position:static}}
 
 /* Premier écran : le titre, les deux rayons, une ligne pratique. Fond de pierre claire, seuil doré. */
 .facade{position:relative;isolation:isolate;background:var(--pierre-c);color:var(--encre);padding:var(--e-5) 0 var(--e-6)}
@@ -156,7 +175,7 @@ ul,ol{margin:0;padding:0}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")}
 .facade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--dorure)}
 .facade__grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--e-3);row-gap:var(--e-5);
-  grid-template-areas:"titre titre" "enfant femme" "pratique pratique"}
+  grid-template-areas:"titre titre" "femme enfant" "pratique pratique"}
 .facade__titre{grid-area:titre;font-size:var(--t-3xl);font-weight:500;line-height:.98;letter-spacing:-.015em}
 .ligne{display:block;overflow:hidden;padding-block:.07em;margin-block:-.07em}
 .ligne > span{display:inline-block}
@@ -166,8 +185,8 @@ ul,ol{margin:0;padding:0}
 .rayon-lien{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:var(--e-3);
   min-width:0;padding:var(--e-4) var(--e-4) var(--e-4);border-radius:var(--r-porte);background:var(--rose);color:var(--encre);
   text-decoration:none;box-shadow:var(--ombre-porte);transition:box-shadow var(--d-2) var(--courbe),transform var(--d-1) var(--courbe)}
-.rayon-lien--enfant{grid-area:enfant}
 .rayon-lien--femme{grid-area:femme}
+.rayon-lien--enfant{grid-area:enfant}
 .rayon-lien::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rose-f);clip-path:inset(100% 0 0 0);
   transition:clip-path 340ms var(--courbe)}
 .rayon-lien:hover,.rayon-lien:focus-visible{box-shadow:var(--ombre-porte-survol)}
@@ -213,6 +232,10 @@ ul,ol{margin:0;padding:0}
 .rayon__nom{font-size:var(--t-rayon);font-weight:500;line-height:.9;letter-spacing:-.025em;margin-bottom:var(--e-4)}
 .rayon__accroche{font-family:var(--f-titre);font-style:italic;font-size:var(--t-xl);line-height:1.2;margin-bottom:var(--e-4)}
 .rayon__texte{color:var(--encre);max-width:34em;margin-bottom:var(--e-5)}
+/* Les losanges ne se voient qu'entre deux noms : celui qui ouvre une ligne est rogné à gauche. */
+.marques-rayon{display:flex;flex-wrap:wrap;gap:var(--e-1) 0;list-style:none;margin:var(--e-5) 0 0 -30px;clip-path:inset(-8px -8px -8px 26px)}
+.marques-rayon li{display:flex;align-items:center;font-family:var(--f-titre);font-style:italic;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.25;white-space:nowrap}
+.marques-rayon li::before{content:"";width:6px;height:6px;margin-inline:12px;background:var(--dorure);transform:rotate(45deg);flex:none;box-shadow:0 0 0 .5px rgba(142,100,36,.5)}
 
 /* En boutique */
 .boutique{padding:var(--e-8) 0 calc(var(--e-8) + var(--e-3))}
@@ -232,10 +255,12 @@ ul,ol{margin:0;padding:0}
 .etapes li{counter-increment:etape;display:grid;grid-template-columns:52px 1fr;column-gap:var(--e-4);
   padding-top:var(--e-4);border-top:1px solid rgba(41,33,28,.14)}
 .etapes li::before{content:counter(etape);grid-row:span 2;font-family:var(--f-titre);font-style:italic;font-size:2.75rem;line-height:.9;color:var(--framboise)}
-.etapes strong{display:block;font-family:var(--f-titre);font-weight:500;font-size:var(--t-xl);line-height:1.15;margin-bottom:var(--e-1)}
+.etapes strong{display:block;font-family:var(--f-titre);font-weight:500;font-size:var(--t-xl);line-height:1.15;margin-bottom:var(--e-1);text-wrap:balance}
 .etapes span{color:var(--taupe)}
-.equipe{display:flex;align-items:center;gap:var(--e-4);margin-top:var(--e-6);padding:var(--e-5);background:var(--pierre)}
+.equipe{margin-top:var(--e-6);padding:var(--e-5);background:var(--pierre)}
+.equipe .sous-titre{line-height:1.15;margin-bottom:var(--e-2)}
 .equipe p{margin:0}
+.equipe__lien{display:inline-block;padding:var(--e-3) 0 0;color:var(--framboise);font-weight:500}
 .signature{font-family:var(--f-titre);font-style:italic;font-size:2.5rem;line-height:1;color:var(--framboise);flex:none}
 .avis{display:flex;align-items:baseline;gap:var(--e-2);flex-wrap:wrap;margin-top:var(--e-5);color:var(--taupe);font-size:var(--t-s)}
 .avis__note{font-family:var(--f-titre);font-size:var(--t-xl);color:var(--encre)}
@@ -427,7 +452,7 @@ ul,ol{margin:0;padding:0}
   .facade__titre .ligne:nth-child(2) > span{animation-delay:.07s}
   .facade__titre .ligne:nth-child(3) > span{animation-delay:.14s}
   .picto__soulier path{stroke-dasharray:1 1.02;animation:dessine 1.3s cubic-bezier(.45,0,.2,1) .25s both}
-  .rayon-lien--femme .picto__soulier path{animation-delay:.4s}
+  .rayon-lien--enfant .picto__soulier path{animation-delay:.4s}
   .picto__etagere{transform-box:fill-box;transform-origin:center;animation:etagere .9s var(--courbe) .15s both}
   .facade__pratique{animation:apparait .6s var(--courbe) .6s both}
   .est-ouvert .statut__point,.statut__point.est-ouvert{animation:pouls 2.2s var(--courbe) 1s 4}
@@ -456,12 +481,24 @@ ul,ol{margin:0;padding:0}
   .defile__liste[aria-hidden="true"]{display:none}
   .defile__liste li{font-size:var(--t-xl)}
   .btn:active,.rayon-lien:active,.fleche:active{transform:none}
-  .rayon-lien::before{transition:none}
+  .rayon-lien::before,.barre--enseigne :is(.marque,.nav,.statut){transition:none}
   .rayon-lien:hover .picto__soulier,.rayon-lien:focus-visible .picto__soulier,.rayon-lien:hover .rayon-lien__fleche,.rayon-lien:focus-visible .rayon-lien__fleche{transform:none}
+}
+
+/* Petits téléphones : le titre tient sur deux lignes, le nom du rayon ne passe pas sous la flèche */
+@media (max-width:379px){
+  .facade__titre{font-size:12vw}
+  .rayon-lien{padding:var(--e-3)}
+  .rayon-lien__nom{font-size:6.8vw}
+  .rayon-lien__fleche{width:32px;height:32px}
 }
 
 /* Tablette */
 @media (min-width:700px){
+  :root{--t-enseigne:clamp(5.25rem,12vw,6.25rem);--h-enseigne:132px;--bas-enseigne:14px;--leve-menu:15px}
+  .barre__inner{gap:var(--e-5)}
+  .statut{min-height:36px;padding-inline:var(--e-3);font-size:.875rem;white-space:nowrap}
+  .statut__suite{display:inline}
   .facade{padding:var(--e-7) 0 var(--e-7)}
   .facade__grille{column-gap:var(--e-5);row-gap:var(--e-6)}
   .rayon-lien{padding:var(--e-5) var(--e-6) var(--e-5)}
@@ -486,12 +523,13 @@ ul,ol{margin:0;padding:0}
   .galerie{--h-galerie:260px}
   .rayon{padding:var(--e-9) 0 calc(var(--e-9) + var(--e-4))}
   .rayon__inner{width:auto;margin:0;padding-inline:clamp(32px,5vw,88px)}
-  .rayon--enfant .rayon__inner{margin-left:auto;max-width:620px}
-  .rayon--femme .rayon__inner{max-width:620px}
+  .rayon--femme .rayon__inner{margin-left:auto;max-width:620px}
+  .rayon--enfant .rayon__inner{max-width:620px}
   .boutique,.venir{padding:var(--e-9) 0 calc(var(--e-9) + var(--e-4))}
 }
 /* Ordinateur : menu visible, plus de barre collante en bas */
 @media (min-width:1000px){
+  :root{--t-nom:2.5rem;--t-enseigne:6rem;--h-enseigne:152px;--bas-enseigne:40px;--leve-menu:0px}
   .nav{display:flex;gap:var(--e-5)}
   .actions-bas{display:none}
   .pied{padding-bottom:var(--e-7)}
@@ -500,11 +538,16 @@ ul,ol{margin:0;padding:0}
 @media (min-width:1100px){
   .venir__grille{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"photo horaires acces";column-gap:var(--e-7)}
   .venir__photo{max-width:340px}
-  .facade{padding:var(--e-7) 0 var(--e-7)}
+  .facade{padding:40px 0 var(--e-7)}
   .facade__grille{column-gap:var(--e-6);row-gap:var(--e-6)}
   .rayon-lien{min-height:clamp(320px,40vh,370px);padding-top:var(--e-4)}
   .picto{max-width:430px;margin-top:0}
   .picto__soulier{--trait:1.2}
+}
+
+/* Grand écran : le nom, le menu et l'état de la boutique tiennent sur une même ligne */
+@media (min-width:1290px){
+  :root{--t-nom:2.75rem;--t-enseigne:6.25rem;--h-enseigne:132px;--bas-enseigne:14px;--leve-menu:16px}
 }
 
 @media print{

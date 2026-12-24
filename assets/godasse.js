@@ -95,7 +95,17 @@
     if (!s) { return; }
     doc.querySelectorAll('[data-statut]').forEach(function (el) {
       var texte = el.querySelector('[data-statut-texte]');
-      if (texte) { texte.textContent = el.getAttribute('data-statut') === 'long' ? s.long : s.court; }
+      if (texte) {
+        /* Dans la barre, l'état et l'heure sont séparés : sur téléphone, ils passent l'un sous l'autre. */
+        var morceaux = el.getAttribute('data-statut') === 'long' ? null : /^(Ouvert|Fermé,) (.+)$/.exec(s.court);
+        texte.textContent = morceaux ? morceaux[1] + ' ' : (el.getAttribute('data-statut') === 'long' ? s.long : s.court);
+        if (morceaux) {
+          var suite = doc.createElement('span');
+          suite.className = 'statut__suite';
+          suite.textContent = morceaux[2];
+          texte.appendChild(suite);
+        }
+      }
       el.classList.toggle('est-ouvert', s.ouvert);
       el.hidden = false;
     });
